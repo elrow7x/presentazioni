@@ -246,6 +246,7 @@
 			'<li><span class="rv-ico">2</span><div><b>Toccate un testo</b><span>e riscrivetelo come lo volete: lo correggiamo noi.</span></div></li>' +
 			'<li><span class="rv-ico">3</span><div><b>Vedete cosa avete già rivisto</b><span>✓ verde = approvato · ✎ = da cambiare. Toccate il segno per modificarlo.</span></div></li>' +
 			'<li><span class="rv-ico">4</span><div><b>Premete “Invia revisioni”</b><span>in basso. Funziona da computer e da telefono; potete tornare quando volete.</span></div></li>' +
+			'<li><span class="rv-ico">5</span><div><b>Per cambiare pagina</b><span>premete “Revisione attiva” per passare a <i>Solo guardare</i>, poi usate il menu del sito.</span></div></li>' +
 			'</ol>' +
 			'<label class="rv-intro__name">Il vostro nome<input type="text" maxlength="40" placeholder="es. Maria" value="' + esc(autore()) + '"></label>' +
 			'<button class="rv-btn rv-btn--start">Inizia la revisione</button>' +
@@ -287,7 +288,8 @@
 		}
 		if (inUI(t)) return;
 		if (!on) {
-			if (t.closest('a[href]') && !t.closest('a[href^="#"]')) { e.preventDefault(); say('Anteprima: i collegamenti sono disattivati'); }
+			var lk = t.closest('a[href]');
+			if (lk && !lk.closest('a[href^="#"]') && lk.origin !== location.origin) { e.preventDefault(); say('Anteprima: questo collegamento porta fuori dall’anteprima'); }
 			return;
 		}
 		var p = pick(t);
